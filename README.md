@@ -1,4 +1,4 @@
-Algoritma ve Akış
+# Algoritma ve Akış
 
 Algoritma ve Akış, programlamaya sıfırdan başlayan öğrenciler için Türkçe bir eğitim uygulamasıdır. Öğrenci aynı problemi iki yolla çözebilir. **Algoritma Editörü** ile çözümünü Türkçe komutlarla yazar. **Akış Diyagramı Tasarımcısı** ile adımları bloklara dönüştürür ve oluşan Python kodunu inceler.
 
@@ -11,9 +11,15 @@ Uygulama sınıfta, bilgisayar laboratuvarında ve bireysel çalışmada kullan�
 
 Tarayıcı sürümünü açmak için kurulum gerekmez. Windows yükleyicisiyle kullanmak için sürüm sayfasından **Algoritma-ve-Akis-Guncel-Kur.exe** dosyasını indir. Yalnızca örnekleri istiyorsan **Algoritma-ve-Akis-100-Baslangic-Ornegi.zip** dosyasını seç.
 
+**Tarayıcı bağlantısı açılmazsa** [PWA ZIP dosyasını](https://github.com/upburak/algoritma-ve-akis-diyagrami/releases/download/v1.0.0/Algoritma-ve-Akis-PWA.zip) çıkarıp içindeki `index.html` dosyasını yerel olarak açabilir veya [Windows yükleyicisini](https://github.com/upburak/algoritma-ve-akis-diyagrami/releases/download/v1.0.0/Algoritma-ve-Akis-Guncel-Kur.exe) kullanabilirsin.
+
 ## Çalışma alanları
 
+![Ana sayfada aynı not örneğinin Türkçe algoritma ve akış diyagramı olarak yan yana gösterimi](docs/gorseller/ana-sayfa.jpg)
+
 ### Algoritma Editörü
+
+![Türkçe algoritma solda, 50 girdisine verilen Geçti sonucu ve puan değişkeni sağda](docs/gorseller/algoritma-editoru.jpg)
 
 - `BAŞLA`, `BİTİR`, `OKU`, `YAZ`, `EĞER` ve `İKEN` gibi Türkçe komutlarla algoritma yaz.
 - Satır numaralarıyla kodunu takip et. Terminalde girdi ver, sonucu gör ve gerektiğinde çalıştırmayı durdur.
@@ -34,6 +40,8 @@ BİTİR
 **Çalıştır** düğmesine bas, terminalde `50` yaz ve Enter tuşuna bas. Önce `49`, sonra `51` ile tekrar dene. Böylece sınır değerde ne olduğunu görürsün.
 
 ### Akış Diyagramı Tasarımcısı
+
+![Geçti ve Kaldı dallarını gösteren akış diyagramı, Python çıktısı ve geçen üç test](docs/gorseller/akis-diyagrami.jpg)
 
 - **+** düğmesinden girdi, çıktı, atama, karar ve döngü blokları ekle.
 - Diyagramı çalıştır ve hangi bloğun yürütüldüğünü izle. Her adımı kendin ilerletmek için hız menüsünden **Elle** seçeneğini kullan.
