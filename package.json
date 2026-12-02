@@ -1,0 +1,1 @@
+{"name":"algoritma-ve-akis","private":true,"scripts":{"build":"node scripts/build-preview.cjs","test":"node --test tests/pwa.cjs tests/theme-preview.cjs"},"dependencies":{"ant-design-vue":"^4.2.6","vue":"^3.5.46"},"devDependencies":{"esbuild":"^0.28.2","jsdom":"^31.0.1"}}

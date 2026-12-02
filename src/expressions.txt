@@ -1,0 +1,180 @@
+const precedence = {or:1,and:2,'==':4,'!=':4,'<':4,'<=':4,'>':4,'>=':4,in:4,'not in':4,'+':5,'-':5,'*':6,'/':6,'//':6,'%':6,'**':8};
+const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+const truth = value => Array.isArray(value) ? value.length > 0 : Boolean(value);
+const pyValue = (value, type) => {
+  const input = value.trim();
+  const pattern = type === 'int' ? /^[+-]?\d+$/ : /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+  if (!pattern.test(input) || !Number.isFinite(Number(input))) throw new Error(type === 'int' ? 'Bir tam sayı girmelisiniz.' : 'Bir sayı girmelisiniz.');
+  if (type === 'int' && !Number.isSafeInteger(Number(input))) throw new Error('Tam sayı desteklenen aralığın dışında.');
+  return Number(input);
+};
+function pyTree(source) {
+  const lexer = /\s+|(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|[\p{L}_][\p{L}\p{N}_]*|\*\*|\/\/|==|!=|<=|>=|[+*/%<>,.:[\]()-]/guy;
+  const tokens = [];
+  const fail = () => { throw new SyntaxError('Desteklenmeyen ya da eksik ifade.'); };
+  while (lexer.lastIndex < source.length) {
+    const match = lexer.exec(source);
+    if (!match) fail();
+    if (match[0].trim()) tokens.push(match[0]);
+    if (tokens.length > 400) throw new SyntaxError('İfade çok uzun.');
+  }
+  let position = 0;
+  const peek = () => tokens[position];
+  const take = () => tokens[position++];
+  const accept = token => peek() === token && Boolean(take());
+  const expect = token => { if (!accept(token)) fail(); };
+  function sequence(close) {
+    const items = [];
+    while (peek() !== close) {
+      items.push(expression());
+      if (!accept(',')) break;
+    }
+    expect(close);
+    return items;
+  }
+  function expression(minimum = 0) {
+    const token = take();
+    if (!token) fail();
+    let left;
+    if (token === 'not' || token === '-' || token === '+') left = ['unary',token,expression(token === 'not' ? 3 : 7)];
+    else if (token === '[') left = ['list',sequence(']')];
+    else if (token === '(') { left = expression(); expect(')'); }
+    else if (/^['"]/.test(token)) {
+      const escapes = {n:'\n',r:'\r',t:'\t',b:'\b',f:'\f',"\\":"\\","'":"'",'"':'"'};
+      left = ['value',token.slice(1,-1).replace(/\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)/g,(m,e) => e.length > 1 ? String.fromCodePoint(parseInt(e.slice(1),16)) : escapes[e] ?? m)];
+    } else if (/^(?:\d|\.\d)/.test(token)) left = ['value',Number(token)];
+    else if (['True','False','None'].includes(token)) left = ['value',token === 'None' ? null : token === 'True'];
+    else if (/^[\p{L}_]/u.test(token)) left = ['name',token];
+    else fail();
+    for (;;) {
+      const next = peek();
+      if (next === '.') {
+        take();
+        const name = take();
+        if (!name || !/^[\p{L}_][\p{L}\p{N}_]*$/u.test(name)) fail();
+        left = ['attr',left,name];
+      } else if (next === '(') {
+        take(); left = ['call',left,sequence(')')];
+      } else if (next === '[') {
+        take();
+        const first = peek() === ':' ? null : expression();
+        if (accept(':')) left = ['slice',left,first,peek() === ']' ? null : expression()];
+        else left = ['index',left,first];
+        expect(']');
+      } else {
+        const op = next === 'not' && tokens[position + 1] === 'in' ? 'not in' : next;
+        if (!own(precedence,op) || precedence[op] < minimum) break;
+        take(); if (op === 'not in') take();
+        const right = expression(precedence[op] + (op === '**' ? 0 : 1));
+        if (precedence[op] === 4) {
+          if (left[0] === 'compare') left[2].push([op,right]);
+          else left = ['compare',left,[[op,right]]];
+        } else left = ['binary',op,left,right];
+      }
+    }
+    return left;
+  }
+  const tree = expression();
+  if (position !== tokens.length) fail();
+  return tree;
+}
+function pyLookup(state, name) {
+  for (let level = state; level; level = Object.getPrototypeOf(level)) {
+    if (own(level,name)) return level[name];
+  }
+  throw new ReferenceError(name + ' tanımlanmadı');
+}
+const pyNumber = value => {
+  if (typeof value === 'number' || typeof value === 'boolean') return Number(value);
+  throw new Error('Sayısal değer bekleniyor.');
+};
+function pyIndex(list, index) {
+  if (!Number.isSafeInteger(index)) throw new Error('İndeks tam sayı olmalıdır.');
+  const i = index < 0 ? list.length + index : index;
+  if (i < 0 || i >= list.length) throw new Error('Dizi veya metin sınırı aşıldı.');
+  return i;
+}
+function pyEqual(a,b) {
+  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((value,i) => pyEqual(value,b[i]));
+  if (['boolean','number'].includes(typeof a) && ['boolean','number'].includes(typeof b)) return Number(a) === Number(b);
+  return a === b;
+}
+function pyCompare(op,a,b) {
+  if (op === '==' || op === '!=') return pyEqual(a,b) === (op === '==');
+  if (op === 'in' || op === 'not in') {
+    if (typeof b === 'string' && typeof a === 'string') return b.includes(a) === (op === 'in');
+    if (Array.isArray(b)) return b.some(value => pyEqual(a,value)) === (op === 'in');
+    throw new Error('Üyelik işlemi dizi veya metin gerektirir.');
+  }
+  if (typeof a !== 'string' || typeof b !== 'string') { a = pyNumber(a); b = pyNumber(b); }
+  return op === '<' ? a < b : op === '<=' ? a <= b : op === '>' ? a > b : a >= b;
+}
+function pyArithmetic(op,a,b) {
+  if (op === '+' && typeof a === 'string' && typeof b === 'string') return a + b;
+  if (op === '+' && Array.isArray(a) && Array.isArray(b)) return a.concat(b);
+  if (op === '*' && (typeof b === 'string' || Array.isArray(b))) [a,b] = [b,a];
+  if (op === '*' && (typeof a === 'string' || Array.isArray(a))) {
+    if (!Number.isSafeInteger(b) || Math.max(0,b) * a.length > 100000) throw new Error('Tekrar sayısı desteklenen aralığın dışında.');
+    if (typeof a === 'string') return a.repeat(Math.max(0,b));
+    if (!a.length || b <= 0) return [];
+    return Array.from({length:b*a.length},(_,index) => a[index%a.length]);
+  }
+  a = pyNumber(a); b = pyNumber(b);
+  if (['/','//','%'].includes(op) && !b) throw new Error('Sıfıra bölünemez.');
+  if (op === '%') return ((a % b) + b) % b;
+  if (op === '//') return Math.floor(a / b);
+  const result = op === '+' ? a+b : op === '-' ? a-b : op === '*' ? a*b : op === '/' ? a/b : a**b;
+  if (!Number.isFinite(result)) throw new Error('Sayısal sonuç desteklenen aralığın dışında.');
+  return result;
+}
+async function pyEvaluate(tree,state,modules) {
+  const [kind,a,b,c] = tree;
+  const get = node => pyEvaluate(node,state,modules);
+  async function values(items) {
+    const result = [];
+    for (const node of items) result.push(await get(node));
+    return result;
+  }
+  if (kind === 'value') return a;
+  if (kind === 'name') return pyLookup(state,a);
+  if (kind === 'list') return values(a);
+  if (kind === 'unary') {
+    const value = await get(b);
+    return a === 'not' ? !truth(value) : a === '-' ? -pyNumber(value) : pyNumber(value);
+  }
+  if (kind === 'binary') {
+    const left = await get(b);
+    if (a === 'and') return truth(left) ? get(c) : left;
+    if (a === 'or') return truth(left) ? left : get(c);
+    return pyArithmetic(a,left,await get(c));
+  }
+  if (kind === 'compare') {
+    let left = await get(a);
+    for (const [op,node] of b) {
+      const right = await get(node);
+      if (!pyCompare(op,left,right)) return false;
+      left = right;
+    }
+    return true;
+  }
+  if (kind === 'index' || kind === 'slice') {
+    const value = await get(a);
+    const list = typeof value === 'string' ? Array.from(value) : value;
+    if (!Array.isArray(list)) throw new Error('Dizi veya metin bekleniyor.');
+    if (kind === 'index') return list[pyIndex(list,await get(b))];
+    const start = b ? await get(b) : 0, end = c ? await get(c) : list.length;
+    if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end)) throw new Error('Dilim sınırları tam sayı olmalıdır.');
+    const result = list.slice(start,end);
+    return typeof value === 'string' ? result.join('') : result;
+  }
+  if (kind === 'attr') {
+    const object = await get(a);
+    if (!Object.values(modules).includes(object) || !own(object,b)) throw new Error('Bu kütüphane özelliği desteklenmiyor.');
+    return object[b];
+  }
+  if (kind === 'call') {
+    const fn = await get(a);
+    if (typeof fn !== 'function') throw new Error('İşlev bekleniyor.');
+    return fn(...await values(b));
+  }
+}

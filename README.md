@@ -6,8 +6,8 @@ Uygulama sınıfta, bilgisayar laboratuvarında ve bireysel çalışmada kullan�
 
 ## Uygulamayı aç
 
-- [Tarayıcı sürümü](https://GITHUB-KULLANICI-ADIN.github.io/algoritma-ve-akis/)
-- [Windows yükleyicisi, PWA paketi ve örnek dosyalar](https://github.com/GITHUB-KULLANICI-ADIN/algoritma-ve-akis/releases/latest)
+- [Tarayıcı sürümü](https://upburak.github.io/algoritma-ve-akis-diyagrami/)
+- [Windows yükleyicisi, PWA paketi ve örnek dosyalar](https://github.com/upburak/algoritma-ve-akis-diyagrami/releases/latest)
 
 Tarayıcı sürümünü açmak için kurulum gerekmez. Windows yükleyicisiyle kullanmak için sürüm sayfasından **Algoritma-ve-Akis-Guncel-Kur.exe** dosyasını indir. Yalnızca örnekleri istiyorsan **Algoritma-ve-Akis-100-Baslangic-Ornegi.zip** dosyasını seç.
 
@@ -90,7 +90,7 @@ npm test
 
 - `npm run build` tek dosyalık web sürümünü `outputs/index.html` konumuna ve PWA dosyalarını `outputs/pwa/` klasörüne üretir.
 - `npm test` tema seçimi, gezinme, dosya açma, öğretim örnekleri, PWA önbelleği ve seçili Python çıktı karşılaştırmalarını denetler. Python karşılaştırmaları için Python 3, `python` komutuyla erişilebilir olmalıdır.
-- Windows yükleyicisini yeniden derlemek için PWA çıktılarının yanında `outputs/pwa/KURULUM.md` ile `outputs/Algoritma-ve-Akis-100-Baslangic-Ornegi.zip` dosyalarını hazır bulundur. Windows PowerShell’de `./scripts/build-windows.ps1` çalıştır. Betik, Windows .NET Framework C# derleyicisini kullanır.
+- Windows yükleyicisini yeniden derlemek için önce `npm run build`, sonra `python scripts/generate-examples.py` çalıştır. Ardından Windows PowerShell’de `./scripts/build-windows.ps1` komutunu çalıştır. Betik, Windows .NET Framework C# derleyicisini kullanır.
 
 ### GitHub Pages üzerinden yayınlama
 

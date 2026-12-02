@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr" data-theme="sinif">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algoritma ve Akış</title>
+<style>
+:root {
+  --sans: "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "Courier New", monospace;
+  --radius: 16px;
+  --rule: 1px;
+  --heading: var(--sans);
+  --paper: none;
+  --preview: none;
+}
+[data-theme="sinif"] { --bg:#faf6ef;--surface:#fffdfa;--text:#211946;--muted:#534966;--line:#d5cde2;--accent:#442b83;--on:#fff;--code:#eee6ff;--code-text:#251844;--keyword:#571ea2;--flow:#e1f5ec;--node:#fff;--decision:#ffe2a4; }
+[data-theme="gece"] { color-scheme:dark;--bg:#101827;--surface:#192537;--text:#f1f6ff;--muted:#afbdd2;--line:#354964;--accent:#56dfc8;--on:#102730;--code:#0e1726;--code-text:#edf7ff;--keyword:#76d5ff;--flow:#142034;--node:#223650;--decision:#2f5341;--radius:8px;--preview:radial-gradient(#3e5570 1px,transparent 1px); }
+[data-theme="defter"] { --bg:#e7f4ff;--surface:#fff;--text:#10264b;--muted:#3a5578;--line:#789cc0;--accent:#084ca7;--on:#fff;--code:#f8fcff;--code-text:#12254c;--keyword:#064ca8;--flow:#f5faff;--node:#d9edff;--decision:#ffdbbb;--radius:5px;--rule:2px;--heading:"Arial Narrow",var(--sans);--paper:linear-gradient(#beddf5 1px,transparent 1px),linear-gradient(90deg,#beddf5 1px,transparent 1px); }
+[data-theme="adacayi"] { --bg:#f4f0e5;--surface:#fffaf0;--text:#19352a;--muted:#486053;--line:#bbc8af;--accent:#28563b;--on:#fff;--code:#173326;--code-text:#eaf5e9;--keyword:#b9e096;--flow:#eef3e1;--node:#d6e7cc;--decision:#f4cc72;--radius:5px; }
+[data-theme="kutup"] { --bg:#ecf6fa;--surface:#fff;--text:#173747;--muted:#395e6e;--line:#b4d6e0;--accent:#176379;--on:#fff;--code:#f1fbfd;--code-text:#123546;--keyword:#075c70;--flow:#e7f7fb;--node:#fff;--decision:#bee6f0;--radius:26px; }
+[data-theme="mercan"] { --bg:#fff1eb;--surface:#fffaf5;--text:#43201f;--muted:#714741;--line:#e6bcaf;--accent:#a23930;--on:#fff;--code:#ffe8dc;--code-text:#482320;--keyword:#922b33;--flow:#fff0df;--node:#fffaf5;--decision:#ffcab8;--radius:22px; }
+[data-theme="grafit"] { color-scheme:dark;--bg:#171719;--surface:#232326;--text:#f9f8f5;--muted:#c0c0c5;--line:#55555a;--accent:#ffdf70;--on:#222;--code:#171719;--code-text:#f4f4ef;--keyword:#f8d765;--flow:#202022;--node:#373739;--decision:#4c4021;--radius:2px;--rule:2px; }
+[data-theme="murekkep"] { --bg:#f4efe6;--surface:#fcf9f1;--text:#241e1c;--muted:#62554d;--line:#b9aa99;--accent:#652d46;--on:#fff;--code:#f1e9db;--code-text:#32241e;--keyword:#652d46;--flow:#f4ebdf;--node:#fffaf0;--decision:#ebd5d9;--heading:Georgia,serif;--radius:2px; }
+[data-theme="morötesi"] { color-scheme:dark;--bg:#1b132b;--surface:#2a1e41;--text:#fbf5ff;--muted:#d4c2e3;--line:#594775;--accent:#edb8ff;--on:#321845;--code:#211633;--code-text:#fbf4ff;--keyword:#a9e9fb;--flow:#251936;--node:#43325a;--decision:#553458;--radius:24px;--preview:radial-gradient(#554366 1px,transparent 1px); }
+[data-theme="iskele"] { --bg:#f3f5fc;--surface:#fff;--text:#182845;--muted:#495b75;--line:#c5d0e5;--accent:#24458b;--on:#fff;--code:#eff2fa;--code-text:#142848;--keyword:#213c86;--flow:#edf3fb;--node:#fff;--decision:#cddcf6;--radius:0px; }
+[data-theme="terracotta"] { --bg:#f3e7d9;--surface:#fff6e9;--text:#3e2b20;--muted:#624739;--line:#d1af91;--accent:#8e4125;--on:#fff;--code:#f4e0cc;--code-text:#3b251b;--keyword:#852e24;--flow:#f3e6d2;--node:#fff1da;--decision:#efc29b;--heading:Georgia,serif;--radius:12px; }
+[data-theme="yesil-ekran"] { color-scheme:dark;--bg:#101a12;--surface:#17271a;--text:#e0f8dd;--muted:#afcaad;--line:#456548;--accent:#a9ed8e;--on:#142315;--code:#0e190f;--code-text:#d6f8cf;--keyword:#a9ed8e;--flow:#132217;--node:#223b27;--decision:#344f2e;--heading:var(--mono);--radius:2px;--preview:radial-gradient(#3c5941 1px,transparent 1px); }
+[data-theme="erik"] { --bg:#fbf0f7;--surface:#fffafe;--text:#442540;--muted:#6a4c64;--line:#dac1d4;--accent:#792f71;--on:#fff;--code:#f6e6f3;--code-text:#392434;--keyword:#792f71;--flow:#f9edf8;--node:#fff;--decision:#efcce8;--radius:32px; }
+[data-theme="kontrast"] { --bg:#fff;--surface:#fff;--text:#111;--muted:#333;--line:#111;--accent:#121212;--on:#fff;--code:#f5f5f5;--code-text:#111;--keyword:#111;--flow:#fff;--node:#fff;--decision:#ffeb55;--rule:2px;--radius:0px; }
+* { box-sizing:border-box; }
+body { margin:0;background:var(--bg);background-image:var(--paper);background-size:22px 22px;color:var(--text);font:16px/1.5 var(--sans); }
+.bar { background:var(--surface);border-bottom:var(--rule) solid var(--line); }
+.bar-inner, main { width:min(1140px,calc(100% - 48px));margin-inline:auto; }
+.bar-inner { min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:12px; }
+.brand { font:750 19px var(--heading); }
+.brand small { display:block;color:var(--muted);font:500 13px var(--sans);margin-top:3px; }
+label { display:flex;align-items:center;gap:9px;font-weight:650; }
+select { max-width:100%;padding:8px 28px 8px 10px;border:var(--rule) solid var(--line);border-radius:min(var(--radius),9px);background:var(--surface);color:var(--text);font:inherit; }
+select:focus-visible, summary:focus-visible { outline:3px solid var(--accent);outline-offset:4px; }
+main { padding-top:clamp(24px,3vw,44px);padding-bottom:45px; }
+.intro { margin-bottom:clamp(18px,2.5vw,32px); }
+h1,h2 { font-family:var(--heading);margin:0;line-height:1.12; }
+h1 { font-size:clamp(36px,5vw,62px);letter-spacing:-.045em; }
+.intro p { margin:12px 0 0;color:var(--muted);font-size:clamp(16px,2vw,21px); }
+.cards { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px; }
+.card { min-width:0;background:var(--surface);border:var(--rule) solid var(--line);border-radius:var(--radius);padding:clamp(14px,3vw,26px);display:flex;flex-direction:column; }
+.card h2 { font-size:clamp(20px,2.4vw,29px); }
+.card p { margin:8px 0 16px;color:var(--muted); }
+.code,.flow { min-height:213px;border-radius:calc(var(--radius) * .65);border:var(--rule) solid var(--line);margin:0 0 18px; }
+.code { background:var(--code);color:var(--code-text);padding:20px 14px;overflow:auto;line-height:1.85;font:clamp(13px,1.6vw,16px)/1.85 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere; }
+.code b { color:var(--keyword); }
+.line-no { display:inline-block;width:2ch;margin-inline-end:12px;text-align:right;color:var(--code-text); }
+.flow { background:var(--flow);background-image:var(--preview);background-size:17px 17px;padding:14px 8px;display:grid;place-items:center;align-content:center; }
+.flow .branches { position:relative;padding-top:8px; }.flow .branches::before { content:"";position:absolute;top:4px;left:25%;right:25%;height:6px;border:1px solid var(--muted);border-bottom:0; }
+.node,.decision { background:var(--node);border:var(--rule) solid var(--line);padding:2px 11px;min-width:78px;text-align:center;font-weight:650; }
+.node { border-radius:calc(var(--radius) * .75); }
+.decision { background:var(--decision);border-radius:2px; }
+.arrow { line-height:1.1;font-size:17px;font-weight:bold; }
+.branches { display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3vw,36px);text-align:center; }
+.branches span { display:block;font-size:13px; }
+details { margin-top:auto; }
+summary { width:fit-content;max-width:100%;background:var(--accent);color:var(--on);border-radius:min(var(--radius),10px);padding:9px 13px;cursor:pointer;font-weight:700; }
+details p { margin-bottom:0!important; }
+@media(max-width:720px) { .cards { grid-template-columns:1fr; } }
+@media(max-width:440px) { .bar-inner,main { width:calc(100% - 32px); }.bar-inner { align-items:flex-start;flex-direction:column;gap:8px; }.code { padding-inline:9px;white-space:pre-wrap;overflow-wrap:anywhere; }.line-no { margin-inline-end:6px; } }
+.theme-control { display:flex;align-items:center;flex-wrap:wrap;gap:9px;max-width:100%; }
+.theme-control .ant-select { width:min(232px,65vw); }
+#preview .ant-card.card { padding:0;background:var(--surface);border:var(--rule) solid var(--line);border-radius:var(--radius); }
+#preview .ant-card-body { padding:clamp(14px,3vw,26px);display:flex;flex-direction:column;height:100%; }
+.ant-card-body .sample { flex:1;min-width:0; }
+.ant-card-body .ant-btn { align-self:flex-start;max-width:100%;height:auto;min-height:36px;white-space:normal; }
+.ant-card-body .ant-btn:focus-visible,.theme-control .ant-select-focused { outline:2px solid var(--accent);outline-offset:3px; }
+.app-nav { display:flex;flex-wrap:wrap;gap:0 16px;width:min(1140px,calc(100% - 48px));margin-inline:auto;padding-bottom:5px; }
+.app-nav a { display:block;color:var(--text);padding:5px 2px 8px;text-underline-offset:4px;font-weight:650;text-decoration:none; }
+.app-nav a[aria-current] { color:var(--accent);text-decoration:underline;text-decoration-thickness:3px; }
+.app-nav a:focus-visible { outline:2px solid var(--accent);outline-offset:2px; }
+.workspace { padding:10px max(12px,calc((100vw - 1500px) / 2)); }
+.workspace iframe { display:block;width:100%;height:max(540px,calc(100dvh - 128px));border:var(--rule) solid var(--line);border-radius:var(--radius);background:var(--bg); }
+.sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="preview">
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">Algoritma ve Akış<small>Tema önizlemesi</small></div>
+    <label for="tema">Tema
+      <select id="tema">
+        <optgroup label="İlk dört taslak">
+          <option value="sinif">Aydınlık Sınıf</option>
+          <option value="gece">Gece Laboratuvarı</option>
+          <option value="defter">Kareli Defter</option>
+          <option value="adacayi">Adaçayı Stüdyo</option>
+        </optgroup>
+        <optgroup label="Yeni temalar">
+          <option value="kutup">Kutup Mavisi</option>
+          <option value="mercan">Mercan</option>
+          <option value="grafit">Grafit ve Altın</option>
+          <option value="murekkep">Mürekkep ve Kâğıt</option>
+          <option value="morötesi">Morötesi</option>
+          <option value="iskele">Lacivert Plan</option>
+          <option value="terracotta">Toprak ve Kil</option>
+          <option value="yesil-ekran">Yeşil Terminal</option>
+          <option value="erik">Erik Çiçeği</option>
+          <option value="kontrast">Yüksek Kontrast</option>
+        </optgroup>
+      </select>
+    </label>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <h1>Algoritma ve Akış</h1>
+    <p>Aynı problemi Türkçe komutlarla veya akış diyagramıyla çöz.</p>
+  </div>
+  <div class="cards">
+    <section class="card" aria-labelledby="edit-title">
+      <h2 id="edit-title">Algoritma Editörü</h2>
+      <p>Bir not gir ve öğrencinin geçme durumunu yazdır.</p>
+      <pre class="code"><code><span class="line-no" aria-hidden="true">1</span><b>BAŞLA</b>
+<span class="line-no" aria-hidden="true">2</span><b>TAMSAYI</b> puan
+<span class="line-no" aria-hidden="true">3</span><b>OKU</b> puan
+<span class="line-no" aria-hidden="true">4</span><b>EĞER</b> puan &gt;= 50 <b>İSE YAZ</b> "Geçti" <b>DEĞİLSE YAZ</b> "Kaldı"
+<span class="line-no" aria-hidden="true">5</span><b>BİTİR</b></code></pre>
+      <details><summary>Örnek sonucu göster</summary><p>49 girilirse <strong>Kaldı</strong>, 50 veya 51 girilirse <strong>Geçti</strong> yazdırılır.</p></details>
+    </section>
+    <section class="card" aria-labelledby="flow-title">
+      <h2 id="flow-title">Akış Diyagramı Tasarımcısı</h2>
+      <p>Bir karar bloğu kur ve iki olası sonucu bağla.</p>
+      <div class="flow" role="img" aria-label="Başla, puanı oku. Puan 50 veya üzeriyse Geçti, aksi hâlde Kaldı yaz ve bitir.">
+        <div class="node">Başla</div><div class="arrow">↓</div>
+        <div class="node">Puanı oku</div><div class="arrow">↓</div>
+        <div class="decision">Puan ≥ 50?</div>
+        <div class="branches">
+          <div><span>Evet</span><div class="node">Geçti</div></div>
+          <div><span>Hayır</span><div class="node">Kaldı</div></div>
+        </div>
+        <div class="arrow">↓</div><div class="node">Bitir</div>
+      </div>
+      <details><summary>Kararı açıkla</summary><p>Evet ve Hayır yolları, kendi çıktısını verdikten sonra Bitir adımında birleşir.</p></details>
+    </section>
+  </div>
+</main>
+</div>
+<!-- preview-bundle -->
+</body>
+</html>

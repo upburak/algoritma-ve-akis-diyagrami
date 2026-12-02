@@ -1,0 +1,20 @@
+const themeProperties = {
+  '--bg':'bg', '--pn':'surface', '--card':'surface', '--tx':'text', '--fg':'text',
+  '--mt':'muted', '--mut':'muted', '--bd':'line', '--ac':'accent', '--btn-on':'on',
+  '--gt':'flow', '--io':'node', '--pr':'flow', '--de':'decision', '--lp':'node', '--te':'flow',
+  '--panel-radius':'radius', '--control-radius':'controlRadius',
+};
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.kind !== 'algoritma-tema') return;
+  const theme = event.data.palette;
+  if (!theme || typeof theme !== 'object') return;
+  const html = document.documentElement;
+  html.dataset.theme = theme.dark === true ? 'dark' : 'light';
+  html.style.colorScheme = html.dataset.theme;
+  for (const [property, key] of Object.entries(themeProperties)) {
+    const value = theme[key];
+    if (typeof value === 'string' && /^(?:#[\da-f]{3}(?:[\da-f]{3})?|\d{1,2}px)$/i.test(value)) {
+      html.style.setProperty(property,value);
+    }
+  }
+});
