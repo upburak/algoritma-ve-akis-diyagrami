@@ -101,3 +101,8 @@ PWA klasörünün içeriğini, `index.html` ve `sw.js` yan yana kalacak şekilde
 Akış diyagramının tarayıcıdaki çalışma motoru, ders örnekleri için tasarlanmış bir Python alt kümesini destekler. Desteklenen örnekler ve seçili uç durumlar Python 3 ile karşılaştırılmıştır. Tam Python ortamı gereken çalışmalarda dışa aktarılan kodu Python’da çalıştır.
 
 Hata bildirirken hangi çalışma alanını kullandığını, örnek dosyanın numarasını, girdiğin değerleri ve beklediğin sonucu yaz. Mümkünse gördüğün hata metnini de ekle.
+
+
+## Lisans
+
+Bu proje [MIT Lisansı](LICENSE) ile yayımlanmıştır.
